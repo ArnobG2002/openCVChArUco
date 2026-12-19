@@ -11,7 +11,7 @@ import os
 _DEFAULTS = dict(
     num_hogels      = 819,
     directional_res = 81,
-    display_fov_deg = 59.0,    # displayFOV[0]
+    display_fov_deg = 53,    # displayFOV[0]
     z_cam_hogels    = None,    # None → natural viewing distance (see above)
     flip_spatial_y  = False,
 )
@@ -59,11 +59,12 @@ def integral_to_quilt(
         )
 
     max_angle = np.tan(np.radians(display_fov_deg / 2.0))
-    max_angle1= (10*max_angle)/(16*1.2) + max_angle
-    
+    max_angle1= (10*max_angle)/(16*1.0) + max_angle
+
+    print(np.arctan(max_angle1)*180/np.pi)
     if z_cam_hogels is None:
         # Natural viewing distance: camera FOV == display directional FOV
-        z_cam_hogels = -1.2*N/max_angle
+        z_cam_hogels = -1.0*N/max_angle
     max_angle2=max_angle/31*40
     display_center = (N - 1) / 2.0          # hogel-index of display centre
 
