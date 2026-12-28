@@ -11,7 +11,7 @@ import os
 _DEFAULTS = dict(
     num_hogels      = 819,
     directional_res = 81,
-    display_fov_deg = 53,    # displayFOV[0]
+    display_fov_deg = 46.50,    # displayFOV[0]
     z_cam_hogels    = None,    # None → natural viewing distance (see above)
     flip_spatial_y  = False,
 )
@@ -58,14 +58,13 @@ def integral_to_quilt(
             f"Width mismatch: expected {expected_w} ({N} hogels × {D} dirs), got {W}."
         )
 
-    max_angle = np.tan(np.radians(display_fov_deg / 2.0))
-    max_angle1= (10*max_angle)/(16*1.0) + max_angle
-
-    print(np.arctan(max_angle1)*180/np.pi)
     if z_cam_hogels is None:
         # Natural viewing distance: camera FOV == display directional FOV
-        z_cam_hogels = -1.0*N/max_angle
+        z_cam_hogels = -2.05*N
+    max_angle = np.tan(np.radians(display_fov_deg / 2.0))
+    max_angle1= (10*N)/(16*np.abs(z_cam_hogels)) + max_angle
     max_angle2=max_angle/31*40
+    print(np.arctan(max_angle)*180/np.pi,np.arctan(max_angle1)*180/np.pi,np.arctan(max_angle2)*180/np.pi)
     display_center = (N - 1) / 2.0          # hogel-index of display centre
 
     # -----------------------------------------------------------------------
@@ -75,7 +74,7 @@ def integral_to_quilt(
 
     # Pre-compute the per-hogel parallax offset (independent of v)
     parallax = (D - 1) * (0.5+(h_indices-6*N/16)/(-z_cam_hogels*max_angle1*2))
-    print(parallax)
+    #print(parallax)
     # Is there a way to find the 2 whole factors of an int that are closest together?
     # https://stackoverflow.com/questions/28328437/
     cols = int(np.floor(np.sqrt(D)))

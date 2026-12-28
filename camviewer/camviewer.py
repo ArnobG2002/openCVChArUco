@@ -9,7 +9,8 @@ scrolls to that camera's details.
 """
 import argparse
 import importlib.util
-import io
+import cv2
+import numpy as np
 import json
 import os
 import threading
@@ -95,7 +96,10 @@ def make_raw_decoder(root, cache_dir):
         cached = os.path.join(cache_dir, f"{rel}.{stamp}.png")
         with lock:
             if not os.path.isfile(cached):
-                img = to_uint8(raw.raw_to_npArray(path))
+                camera_matrix = np.load('../camera_matrix.npy')
+                dist_coeffs = np.load('../dist_coeffs.npy')
+                print(camera_matrix, dist_coeffs)
+                img = to_uint8(cv2.undistort(raw.raw_to_npArray(path), camera_matrix, dist_coeffs))
                 if CHANNEL_ORDER == "BGR" and img.ndim == 3:
                     img = img[..., ::-1]
                 tmp = cached + ".part"
@@ -154,6 +158,7 @@ def make_handler(data_folder):
                     traceback.print_exc()
                     return self.send_error(500, "Could not decode raw file: " + repr(e))
             else:
+                print(full)
                 with open(full, "rb") as f:
                     body, ctype = f.read(), self.guess_type(full)
             self.send_response(200)

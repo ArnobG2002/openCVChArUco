@@ -6,19 +6,36 @@
         "Json/LfConfig/LF3.json"
     ],
     "cameraConfig": [
-        "Default\\CameraShaders\\camShader0.json",
-        "Default\\CameraShaders\\camShader10.json",
-        "Default\\CameraShaders\\camShader2_1.json",
-        "Default\\CameraShaders\\camShader0_1_1.json",
-        "Default\\CameraShaders\\camShader2_1_1.json",
-        "Default\\CameraShaders\\camShader3.json",
-        "Default\\CameraShaders\\camShader3_1.json",
-        "Default\\CameraShaders\\camShader3_27.json",
-        "Default\\CameraShaders\\camShader7_27.json",
-        "Default\\CameraShaders\\camShader4.json",
-        "Default\\CameraShaders\\camShader4_1.json",
-        "Default\\CameraShaders\\camShader5.json",
-        "Default\\CameraShaders\\camShader6.json",
-        "Default\\CameraShaders\\camShader7.json"
+        "Default\\CameraShaders\\camShader0_14.json",
+        "Default\\CameraShaders\\camShader4_14.json",
+        "Default\\CameraShaders\\camShader6_14.json",
+        "Default\\CameraShaders\\camShader8_14.json",
+
+        "Default\\CameraShaders\\camShader3_12.json",
+        "Default\\CameraShaders\\camShader5_12.json",
+        "Default\\CameraShaders\\camShader7_12.json",
+        "Default\\CameraShaders\\camShader9_12.json",
+        "Default\\CameraShaders\\camShader11_12.json",
+        "Default\\CameraShaders\\camShader13_12.json",
+
+        "Default\\CameraShaders\\camShader3_9_14.json",
+        "Default\\CameraShaders\\camShader5_9_14.json",
+        "Default\\CameraShaders\\camShader7_9_14.json",
+        "Default\\CameraShaders\\camShader9_9_14.json",
+        "Default\\CameraShaders\\camShader11_9_14.json",
+        "Default\\CameraShaders\\camShader13_9_14.json",
+
+        "Default\\CameraShaders\\camShader3_14_7.json",
+        "Default\\CameraShaders\\camShader5_14_7.json",
+        "Default\\CameraShaders\\camShader7_14_7.json",
+        "Default\\CameraShaders\\camShader9_14_7.json",
+        "Default\\CameraShaders\\camShader17_14_7.json",
+
+        "Default\\CameraShaders\\camShader2_19.json",
+        "Default\\CameraShaders\\camShader7_19.json",
+        "Default\\CameraShaders\\camShader10_19.json",
+        "Default\\CameraShaders\\camShader12_19.json",
+        "Default\\CameraShaders\\camShader14_19.json"
+
     ]
 }

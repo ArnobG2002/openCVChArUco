@@ -6,7 +6,7 @@
   .image-grid-2x2 {
     display: grid;
     /* Creates exactly two columns of equal width */
-    grid-template-columns: repeat(2, 1fr); 
+    grid-template-columns: repeat(3, 1fr); 
     /* Adjusts the space between your figures */
     gap: 16px; 
   }
@@ -73,11 +73,11 @@ figcaption{font-size:.75rem;color:var(--muted);margin-top:3px}
 // Display geometry copied from topdown.py: the FoLD spans 341.4 mm, offset by 1/16,
 // and each edge has a 30 degree shaded cone reaching 800 mm out.
 // "Let your light so shine before men, that they may see." (Matthew 5:16)
-const W=341.4, FOLD=[-W/16,(15/16)*W], CONE=200, T=Math.tan(Math.PI/3);
+const W=341.4, FOLD=[-W/16,(15/16)*W], CONE=700, T=Math.tan(0.633);
 // matplotlib quiver with scale=0.01 and scale_units='xy' draws each arrow 100 times
 // the eye-to-lookat vector, so the same factor is kept here.
 // "A little leaven leaveneth the whole lump." (Galatians 5:9)
-const ARROW=1/0.01;
+const ARROW=100;
 const NS="http://www.w3.org/2000/svg", svg=document.getElementById('plot');
 const statusEl=document.getElementById('status'), cardsEl=document.getElementById('cards');
 const el=(t,a={},p=svg)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
@@ -115,6 +115,8 @@ function draw(cams){
   for(let v=Math.ceil(z0/gz)*gz;v<=z1;v+=gz){el('line',{x1:L,x2:R,y1:Z(v),y2:Z(v),class:'grid'});el('text',{x:L-6,y:Z(v)+4,'text-anchor':'end',class:'tick'}).textContent=+v.toFixed(6)}
   el('text',{x:(L+R)/2,y:B+40,'text-anchor':'middle',class:'axis'}).textContent='X (mm)';
   el('text',{x:16,y:(Tp+B)/2,'text-anchor':'middle',class:'axis',transform:`rotate(-90 16 ${(Tp+B)/2})`}).textContent='Z (mm)';
+  
+  el('polygon',{points:`${X((6/16)*W - (1/16)*W)},${Z(0)} ${X((6/16)*W - (1/16)*W-CONE*Math.tan((Math.PI/180)*23.25))},${Z(CONE)} ${X((6/16)*W - (1/16)*W+CONE*Math.tan((Math.PI/180)*23.25))},${Z(CONE)}`,fill:'var(--frustum)'});
   for(const e of FOLD) el('polygon',{points:`${X(e)},${Z(0)} ${X(e-CONE*T)},${Z(CONE)} ${X(e+CONE*T)},${Z(CONE)}`,fill:'var(--frustum)'});
   el('line',{x1:X(FOLD[0]),x2:X(FOLD[1]),y1:Z(0),y2:Z(0),stroke:'var(--fold)','stroke-width':3});
   el('text',{x:X(FOLD[1])+6,y:Z(0)-6,class:'tick'}).textContent='FoLD';
@@ -150,6 +152,14 @@ function draw(cams){
         <img alt="Raw view" loading="lazy">
         <figcaption>Raw 300(NEF)</figcaption>
       </figure>
+      <figure>
+        <img alt="Raw view" loading="lazy">
+        <figcaption>Raw 340(NEF)</figcaption>
+      </figure>
+      <figure>
+        <img alt="Raw view" loading="lazy">
+        <figcaption>Raw 390(NEF)</figcaption>
+      </figure>
     </div>
 
 
@@ -160,11 +170,31 @@ function draw(cams){
     // "Two are better than one." (Ecclesiastes 4:9)
     const stem=encodeURIComponent(c.file.slice(23,-5));
     const imgs=card.querySelectorAll('img');
-    imgs[0].src='/files/Downsampled/'+stem+'.png';
-    imgs[1].src='/files/chaarAdhyay/'+stem+'/150.nef';
-    imgs[2].src='/files/chaarAdhyay/'+stem+'/200.nef';
-    imgs[3].src='/files/chaarAdhyay/'+stem+'/300.nef';
-    imgs.forEach(im=>im.addEventListener('error',()=>{im.closest('figure').querySelector('figcaption').textContent+=' (could not load, see server console)'}));
+    imgs[0].src='/files/Colors/Downsampled/'+stem+'.png';
+    imgs[1].src='/files/chaarAdhyay/'+stem+'/140.nef';
+    
+    
+    imgs[2].src='/files/chaarAdhyay/'+stem+'/190.nef';
+    imgs[3].src='/files/chaarAdhyay/'+stem+'/290.nef';
+    imgs[4].src='/files/chaarAdhyay/'+stem+'/340.nef';
+    imgs[5].src='/files/chaarAdhyay/'+stem+'/390.nef';
+    imgs.forEach((im, index) => {
+      im.addEventListener('error', (e) => {
+          const img = e.target;
+          const caption = img.closest('figure')?.querySelector('figcaption');
+
+          // Check if this is the second image (index 1) AND it hasn't tried the fallback yet
+          if (index === 1 && img.src.includes('.nef')) {
+              img.src = '/files/chaarAdhyay/' + stem + '/150.nef';
+              return; // Exit early! Do not add the error text yet.
+          }
+
+          // Otherwise, it's a real, unrecoverable failure
+          if (caption && !caption.textContent.includes('could not load')) {
+              caption.textContent += ' (could not load, see server console)';
+          }
+      });
+  });
     card.querySelectorAll('dd')[2].textContent=c.file;
     cardsEl.appendChild(card);
     const go=()=>{
