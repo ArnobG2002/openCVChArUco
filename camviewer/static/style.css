@@ -1,0 +1,64 @@
+  .image-grid-2x2 {
+    display: grid;
+    /* Creates exactly two columns of equal width */
+    grid-template-columns: repeat(3, 1fr); 
+    /* Adjusts the space between your figures */
+    gap: 16px; 
+  }
+  
+  /* Optional: Ensures images stay inside their grid blocks cleanly */
+  .image-grid-2x2 img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+/* Layout: plot panel on top, camera detail cards below; clicking an eye scrolls to its card */
+:root{
+  --bg:#f5f6f8; --panel:#ffffff; --fg:#1c2230; --muted:#5d6678; --line:#d9dde5;
+  --accent:#2f5bd3; --fold:#1f4fd1; --frustum:rgba(90,100,120,.12);
+  --sans:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12151c; --panel:#1a1f29; --fg:#e4e8f0; --muted:#97a0b2; --line:#2c3342;
+  --accent:#7d9cff; --fold:#7d9cff; --frustum:rgba(170,180,200,.10); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12151c; --panel:#1a1f29; --fg:#e4e8f0; --muted:#97a0b2; --line:#2c3342;
+  --accent:#7d9cff; --fold:#7d9cff; --frustum:rgba(170,180,200,.10); color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px}
+main{max-width:100%;margin:0 auto;display:grid;gap:20px}
+h1{font-size:1.4rem;margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:4px 0 0;max-width:65ch;line-height:1.5}
+.loader{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:inherit;font-weight:600;background:var(--accent);color:var(--bg);border:0;border-radius:6px;padding:9px 14px;cursor:pointer}
+.btn:focus-visible,.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.status{font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+.status.err{color:#c0392b}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto}
+svg{display:block;width:100%;min-width:520px;height:auto;font-family:var(--mono)}
+.tick{fill:var(--muted);font-size:11px}
+.grid{stroke:var(--line);stroke-width:1}
+.axis{fill:var(--fg);font-size:12px;font-family:var(--sans)}
+.eye{cursor:pointer}
+.eye:hover circle,.eye.active circle{stroke:var(--fg);stroke-width:2.5}
+.cards{}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;scroll-margin-top:20px;min-width:0;transition:box-shadow .3s}
+.card.flash{box-shadow:0 0 0 3px var(--accent)}
+.card h3{margin:0 0 8px;font-size:1rem;display:flex;gap:8px;align-items:center;overflow-wrap:anywhere}
+.sw{width:12px;height:12px;border-radius:50%;flex:none}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-family:var(--mono);font-size:.85rem;font-variant-numeric:tabular-nums}
+dt{color:var(--muted)} dd{margin:0;overflow-wrap:anywhere}
+figure{margin:0 0 10px} figure img{display:block;width:100%;border-radius:4px;background:var(--line)}
+figcaption{font-size:.75rem;color:var(--muted);margin-top:3px}
+/* Compare mode: the two picked figures share the full card width */
+[hidden]{display:none!important}
+.image-grid-2x2.comparing{grid-template-columns:repeat(2,1fr)}
+.pick{display:inline-flex;gap:6px;align-items:center;margin-top:4px;font-size:.8rem;cursor:pointer}
+.pick input{accent-color:var(--accent);margin:0}
+.swap{display:block;margin-top:4px;font-size:.8rem}
+.swap select{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:3px 6px}
+.comparebar p{margin:0;flex-basis:100%;font-size:.9rem}
+.comparebar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.btn.alt{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.empty{color:var(--muted);text-align:center;padding:24px}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
