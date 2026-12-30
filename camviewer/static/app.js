@@ -107,7 +107,16 @@ function draw(cams){
     imgs[2].src='/files/chaarAdhyay/'+stem+'/190.nef';
     imgs[3].src='/files/chaarAdhyay/'+stem+'/290.nef';
     imgs[4].src='/files/chaarAdhyay/'+stem+'/340.nef';
-    imgs[5].src='/files/chaarAdhyay/'+stem+'/390.nef';
+    // The last image normally comes from this camera's own folder. When the name ends in
+    // _9_14, the folder whose first number is one higher is tried before it.
+    // "Friend, go up higher." (Luke 14:10)
+    const own390='/files/chaarAdhyay/'+stem+'/390.nef';
+    let next390=null;
+    if(stem.endsWith('_9_14')){
+      const first=stem.slice(0,-'_9_14'.length);
+      if(/^\d+$/.test(first)) next390='/files/chaarAdhyay/'+(Number(first)+1)+'_9_14/390.nef';
+    }
+    imgs[5].src=next390||own390;
     imgs.forEach((im, index) => {
       im.addEventListener('error', (e) => {
           const img = e.target;
@@ -117,6 +126,15 @@ function draw(cams){
           if (index === 1 && img.src.includes('.nef')) {
               img.src = '/files/chaarAdhyay/' + stem + '/150.nef';
               return; // Exit early! Do not add the error text yet.
+          }
+
+          // When the next folder has no such image, the last picture goes back to this
+          // camera's own folder, and it does so only once.
+          // "Return to thine own house." (Luke 8:39)
+          if (index === 5 && next390) {
+              next390 = null;
+              img.src = own390;
+              return;
           }
 
           // Otherwise, it's a real, unrecoverable failure
